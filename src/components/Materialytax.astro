@@ -1,0 +1,35 @@
+---
+// Bloque de Materialytax (servicio aliado): titular a la izquierda, tarjeta con logo y enlace a la derecha.
+import Icono from './Icono.astro';
+import { ruta, SITIO } from '../data/sitio';
+
+interface Props {
+  a: string;
+  em: string;
+  texto: string;
+  class?: string;
+}
+const { a, em, texto, class: cls } = Astro.props;
+---
+<div class:list={['dark rv mx', cls]}>
+  <div>
+    <h2 class="h2 t">{a} <em>{em}</em></h2>
+    <p class="muted p">{texto}</p>
+  </div>
+  <div class="card">
+    <img src={ruta('/materialytax.svg')} alt="Materialytax" width="127" height="20" />
+    <p class="muted">Servicio desarrollado junto con {SITIO.nombre}.</p>
+    <a class="lnk btn pill light lg" href="https://materialytax.mx" target="_blank" rel="noopener">Conoce Materialytax<span class="sr-only"> (abre en otra pestaña)</span><Icono name="arrow" size={18} stroke={2} class="arr" /></a>
+    <p class="mono url">MATERIALYTAX.MX</p>
+  </div>
+</div>
+
+<style>
+  .mx { border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .t { text-wrap: balance; }
+  .p { margin: 22px 0 0; max-width: 46ch; font-size: 18px; }
+  .card { justify-self: end; width: 100%; max-width: 440px; background: var(--dark-panel); border-radius: 24px; padding: clamp(26px, 3vw, 36px); display: flex; flex-direction: column; align-items: flex-start; }
+  .card img { display: block; height: 26px; width: auto; }
+  .card .muted { margin: 14px 0 28px; padding-bottom: 28px; border-bottom: 1px solid var(--dark-line); align-self: stretch; font-size: 16px; }
+  .url { margin: 16px 0 0; color: var(--dark-muted); }
+</style>

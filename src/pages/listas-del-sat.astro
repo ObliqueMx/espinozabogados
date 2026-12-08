@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ListasBand from '../components/ListasBand.astro';
-import CtaFinal from '../components/CtaFinal.astro';
+import Materialytax from '../components/Materialytax.astro';
 import { PASOS_LISTAS } from '../data/firma';
 ---
 <Base title="Listas del SAT 69-B y 49 Bis" description="Cuántos contribuyentes hay en las listas 69-B y 49 Bis del SAT, qué significa aparecer y qué hacer si tu proveedor está en ellas." activo="listas">
@@ -37,11 +37,13 @@ import { PASOS_LISTAS } from '../data/firma';
     </ol>
     <p class="rv muted src">Fuente: Diario Oficial de la Federación y <a class="lnk ul" href="https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html" target="_blank" rel="noopener">listados del SAT <span class="sr-only">(abre en otra pestaña)</span></a>.</p>
   </section>
-  <CtaFinal />
+  <section class="wrap mxw" aria-label="Materialytax">
+    <Materialytax a="¿Tienes algún proveedor en estas listas?" em="Comprueba tu materialidad." texto="Si le compraste a una empresa de la lista, el SAT te pedirá demostrar que la operación sí existió. Esa prueba es la materialidad." />
+  </section>
 </Base>
 
 <style>
-  .pg { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .pg { padding-top: var(--sec); padding-bottom: var(--sec); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .box { padding: 34px; border-radius: 24px; }
   .box p { margin: 0; }
@@ -57,4 +59,5 @@ import { PASOS_LISTAS } from '../data/firma';
   .d { margin: 6px 0 0; font-size: 16px; }
   .src { margin: 28px 0 0; font-size: 15px; }
   .src a { color: var(--ink); }
+  .mxw { padding-bottom: var(--sec); }
 </style>

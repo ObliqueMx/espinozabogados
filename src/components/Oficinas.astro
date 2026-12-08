@@ -6,7 +6,8 @@ import { MEXICO_D } from '../data/mexico';
 interface Props { num: string }
 const { num } = Astro.props;
 ---
-<section class="wrap ubic" aria-labelledby="h-ubic">
+<section class="ubic" aria-labelledby="h-ubic">
+<div class="wrap in">
   <div class="top">
     <div class="txt">
       <Eyebrow num={num} label="OFICINAS" class="rv" />
@@ -42,16 +43,20 @@ const { num } = Astro.props;
       <a class="lnk ul strong" href={SITIO.whatsapp} target="_blank" rel="noopener">WhatsApp <span class="sr-only">(abre en otra pestaña)</span></a>
     </div>
   </div>
+</div>
 </section>
 
 <style>
-  .ubic { padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
+  /* Franja de papel claro (como Publicaciones en Inicio) para separarla de la sección crema anterior */
+  .ubic { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .in { padding-top: var(--sec); padding-bottom: var(--sec); }
+  .of:not(.dark) { background: var(--bg); }
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 24px clamp(24px, 4vw, 64px); margin-bottom: clamp(28px, 4vw, 48px); }
   .txt { flex: 1 1 300px; min-width: 0; }
   .hint { margin: 18px 0 0; max-width: 420px; font-size: 17px; }
   .map { position: relative; flex: 1.5 1 440px; min-width: 0; max-width: 720px; }
   svg { display: block; height: auto; overflow: visible; }
-  .mx { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; stroke-linejoin: round; }
+  .mx { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.4; stroke-linejoin: round; }
   .mxpin { position: absolute; display: block; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; color: var(--ink); text-decoration: none; outline-offset: 2px; }
   .mxpin:focus-visible { outline: 2px solid var(--gold); }
   .cdmx { left: 58.87%; top: 73.03%; }

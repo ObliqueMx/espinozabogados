@@ -3,6 +3,9 @@
 
 /* ---------- Paleta "C · Actual": verde, dorado y crema ---------- */
 :root {
+  /* Espacio vertical de sección y el de debajo del encabezado de página interior */
+  --sec: clamp(56px, 8vw, 112px);
+  --sec-in: clamp(40px, 6vw, 72px);
   --bg: #EEEBE3;
   --ink: #123528;
   --gold: #8A6A2A;
@@ -159,6 +162,7 @@ h1 em, h2 em, .serif em { color: var(--gold); }
   .srow:hover .chip { background: var(--dark-accent); color: var(--ink); }
   .card:hover .arr, .srow:hover .arr { transition: transform .32s var(--ease-out) .08s; }
   .btn:active, .card:active { transition-duration: 120ms; transition-delay: 0s; }
+  .srow:hover .num { color: var(--bg); }
 }
 
 /* ---------- Formularios ---------- */

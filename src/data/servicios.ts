@@ -25,7 +25,7 @@ const LISTA: Omit<Servicio, 'num'>[] = [
 
 export const SERVICIOS: Servicio[] = LISTA.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') }));
 
-// Tarjetas "¿Qué te preocupa hoy?" de Inicio.
+// Tarjetas de urgencias de Inicio.
 const URG: { title: string; short: string; icon: Icono; href: string }[] = [
   { title: 'Me restringieron el certificado de sello digital.', short: 'No puedes facturar. Te ayudamos a recuperarlo lo antes posible.', icon: 'key', href: RUTAS.servicio('sello') },
   { title: '¿Tengo un proveedor en el 69-B?', short: 'Revisamos si tus proveedores aparecen en la lista del SAT y qué hacer si es así.', icon: 'search', href: RUTAS.listas },

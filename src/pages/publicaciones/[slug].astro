@@ -5,7 +5,6 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ListaPublicaciones from '../../components/ListaPublicaciones.astro';
 import LectorPdf from '../../components/LectorPdf.astro';
-import Boletin from '../../components/Boletin.astro';
 import Icono from '../../components/Icono.astro';
 import { RUTAS } from '../../data/sitio';
 import { FILTROS, PUBLICACIONES, TIPOS, paginas, type Publicacion, type TipoPub } from '../../data/publicaciones';
@@ -23,7 +22,6 @@ const intro = 'Los artículos que publicamos en la Revista FORUM y lo nuevo de l
   <Base title={title!} description={desc!} activo="publicaciones">
     <PageHead num="04" eyebrow="PUBLICACIONES" a="Nuestras " em="publicaciones." actual="Publicaciones" intro={intro} />
     <ListaPublicaciones filtro={filtro} />
-    <Boletin />
   </Base>
 )}
 {pub && (
@@ -49,12 +47,11 @@ const intro = 'Los artículos que publicamos en la Revista FORUM y lo nuevo de l
         </div>
       </aside>
     </section>
-    <Boletin />
   </Base>
 )}
 
 <style>
-  .pg { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 8vw, 104px); display: flex; flex-wrap: wrap; gap: 40px 72px; }
+  .pg { padding-top: var(--sec-in); padding-bottom: var(--sec); display: flex; flex-wrap: wrap; gap: 40px 72px; }
   aside { flex: 1 1 280px; min-width: 0; }
   .stick { position: sticky; top: 100px; }
   .ask { padding: 28px; border-radius: 24px; }

@@ -74,7 +74,7 @@ let visibles = 0;
 </script>
 
 <style>
-  .pg { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .pg { padding-top: var(--sec-in); padding-bottom: var(--sec); }
   .chips { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--line-strong); margin-bottom: 30px; }
   .chips a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: background-color .2s ease, color .2s ease; }
   .chips a[aria-current="page"] { background: var(--ink); color: var(--bg); }
